@@ -62,7 +62,7 @@ async def test_store_spills_without_transcribing(pending, monkeypatch):
     assert meta["t0"] == 100.0 - meeting.t0
 
 
-async def test_drain_once_transcribes_inserts_and_deletes(pending, monkeypatch):
+async def test_drain_once_transcribes_inserts_and_deletes(pending, monkeypatch, capsys):
     _spill(meeting_id=7, speaker="Renzo")
     inserts = []
 
@@ -80,6 +80,8 @@ async def test_drain_once_transcribes_inserts_and_deletes(pending, monkeypatch):
     assert status == "done"
     assert inserts == [(7, "Renzo", "hello world")]
     assert botmod.scan_pending() == []  # file removed on success
+    out = capsys.readouterr().out
+    assert "hello world" not in out and "[Renzo] 11 chars" in out  # the log names the speaker, never the words
 
 
 async def test_drain_once_worker_down_leaves_file_for_retry(pending, monkeypatch):
