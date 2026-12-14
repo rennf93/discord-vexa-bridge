@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- The drain no longer prints each transcribed segment's text to stdout. It logs the speaker and the text's length instead, so `docker logs` on the host stops holding every call's words.
+
 ## [0.7.1] - 2026-08-27
 
 ### Fixed

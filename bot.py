@@ -382,7 +382,7 @@ async def drain_once() -> str:
     # block the FIFO queue behind it forever (the stuck-queue bug).
     if text:
         await insert_transcription(meta, text)
-        print(f"[{meta['speaker']}] {text}", flush=True)
+        print(f"[{meta['speaker']}] {len(text)} chars", flush=True)  # never the text: these logs outlive the call
     json_path.with_suffix(".wav").unlink(missing_ok=True)
     json_path.unlink(missing_ok=True)
     await _finalize_completed()
